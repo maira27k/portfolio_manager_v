@@ -1,0 +1,357 @@
+# VM2.0 - Portfolio Manager
+
+A comprehensive portfolio management system built with Next.js, featuring Indian stock market integration, tax calculations, and benchmark analysis.
+
+## 🚀 Features
+
+- **Portfolio Management**: Track your Indian stock investments
+- **Buy/Sell Transactions**: Trade stocks with real-time pricing
+- **Tax Calculations**: Indian tax rules (STCG, LTCG, STT) for FY 2024-25
+- **Benchmark Analysis**: Compare portfolio performance vs SENSEX & NIFTY
+- **Performance Analytics**: Detailed charts and metrics
+- **Responsive Design**: Works on desktop, tablet, and mobile
+- **Dark/Light Theme**: Toggle between themes
+- **INR Currency**: All values in Indian Rupees
+
+## 📋 Prerequisites
+
+Before running this project, make sure you have:
+
+- **Node.js** (version 18.0 or higher)
+- **npm** or **yarn** package manager
+- **VS Code** (recommended)
+
+## 🛠️ Installation & Setup
+
+### 1. Extract and Open in VS Code
+
+1. Extract the downloaded ZIP file to your desired location
+2. Open VS Code
+3. Go to `File > Open Folder` and select the extracted folder
+4. Open the integrated terminal (`Ctrl + ` ` or `View > Terminal`)
+
+### 2. Install Dependencies
+
+\`\`\`bash
+# Install all required packages
+npm install
+
+# Or if you prefer yarn
+yarn install
+\`\`\`
+
+### 3. Run the Development Server
+
+\`\`\`bash
+# Start the development server
+npm run dev
+
+# Or with yarn
+yarn dev
+\`\`\`
+
+### 4. Open in Browser
+
+Open [http://localhost:3000](http://localhost:3000) in your browser to see the application.
+
+## 📁 Project Structure
+
+\`\`\`
+portfolio-manager/
+├── app/                    # Next.js App Router
+│   ├── globals.css        # Global styles
+│   ├── layout.tsx         # Root layout
+│   └── page.tsx          # Main dashboard page
+├── components/            # React components
+│   ├── ui/               # shadcn/ui components
+│   ├── app-sidebar.tsx   # Navigation sidebar
+│   ├── benchmark-page.tsx # Benchmark analysis
+│   ├── performance-page.tsx # Performance analytics
+│   ├── portfolio-*.tsx   # Portfolio components
+│   ├── tax-page.tsx      # Tax management
+│   ├── transactions-page.tsx # Trading interface
+│   ├── settings-page.tsx # App settings
+│   ├── theme-*.tsx       # Theme components
+│   └── download-report.tsx # Report generation
+├── lib/                  # Utilities and API
+│   └── api.ts           # API functions and mock data
+├── backend/             # Backend files (your provided structure)
+│   ├── controllers/     # API controllers
+│   ├── routes/         # API routes
+│   ├── config/         # Database configuration
+│   └── app.js          # Express server
+├── public/             # Static assets
+├── package.json        # Dependencies and scripts
+├── tailwind.config.ts  # Tailwind CSS configuration
+├── tsconfig.json       # TypeScript configuration
+└── README.md          # This file
+\`\`\`
+
+## 🔧 Configuration
+
+### Environment Variables (Optional)
+
+Create a `.env.local` file in the root directory for custom configuration:
+
+\`\`\`env
+# API Base URL (if using custom backend)
+NEXT_PUBLIC_API_URL=http://localhost:5000/api
+
+# Other optional configurations
+NEXT_PUBLIC_APP_NAME=VM2.0
+\`\`\`
+
+### Backend Integration
+
+The frontend is designed to work with your provided backend structure. To connect:
+
+1. **Start your backend server** (typically on port 5000)
+2. **Update API endpoint** in `lib/api.ts` if needed
+3. **The app will automatically fallback to mock data** if backend is unavailable
+
+## 📊 Data & Features
+
+### Mock Data Included
+
+The application includes realistic mock data for:
+
+- **Indian Stocks**: RELIANCE, TCS, HDFCBANK, INFY, HINDUNILVR, ICICIBANK, BHARTIARTL, ITC, SBIN, LT
+- **Portfolio Holdings**: Sample investments with current prices
+- **Transaction History**: Buy/sell transactions
+- **Performance Data**: Historical returns and analytics
+- **Benchmark Data**: SENSEX and NIFTY historical data
+- **Tax Records**: Sample tax calculations
+
+### Your Backend Integration
+
+The app is designed to integrate with your backend files:
+
+\`\`\`
+backend/
+├── controllers/
+│   ├── portfolioController.js
+│   ├── transactionsController.js
+│   ├── performanceController.js
+│   ├── benchmarkController.js
+│   └── taxController.js
+├── routes/
+│   ├── portfolio.js
+│   ├── transactions.js
+│   ├── performance.js
+│   ├── benchmark.js
+│   └── tax.js
+├── config/db.js
+└── app.js
+\`\`\`
+
+## 🎯 Usage Guide
+
+### 1. Dashboard
+- View portfolio overview with P&L
+- See current holdings and performance metrics
+- Quick access to all features
+
+### 2. Portfolio Management
+- Add/remove stock holdings
+- View detailed portfolio breakdown
+- Track investment performance
+
+### 3. Transactions
+- **Buy Stocks**: Search and purchase Indian stocks
+- **Sell Stocks**: Sell existing holdings
+- **Transaction History**: View all trading activities
+- **P&L Tracking**: Monitor profits and losses
+
+### 4. Performance Analytics
+- View performance charts and trends
+- Compare returns over time
+- Analyze portfolio metrics
+
+### 5. Benchmark Analysis
+- Compare portfolio vs SENSEX
+- Compare portfolio vs NIFTY
+- View alpha and beta calculations
+- Overall profit/loss tracking
+
+### 6. Tax Management
+- Track tax obligations
+- Calculate STCG (15.6%) and LTCG (10.4%)
+- STT calculations
+- Tax planning tools
+
+### 7. Settings
+- Change theme (dark/light)
+- Set currency preferences
+- Configure notifications
+- Manage data retention
+
+## 🇮🇳 Indian Market Features
+
+### Tax Calculations (FY 2024-25)
+- **Short Term Capital Gains**: 15% + 4% cess = 15.6%
+- **Long Term Capital Gains**: 10% + 4% cess = 10.4% (above ₹1 lakh)
+- **Securities Transaction Tax**: 0.1% on buy, 0.25% on sell
+
+### Supported Stocks
+- RELIANCE (Reliance Industries)
+- TCS (Tata Consultancy Services)
+- HDFCBANK (HDFC Bank)
+- INFY (Infosys)
+- HINDUNILVR (Hindustan Unilever)
+- ICICIBANK (ICICI Bank)
+- BHARTIARTL (Bharti Airtel)
+- ITC (ITC Limited)
+- SBIN (State Bank of India)
+- LT (Larsen & Toubro)
+
+### Benchmark Indices
+- **SENSEX**: BSE Sensex tracking
+- **NIFTY**: NSE Nifty 50 tracking
+
+## 🚀 Deployment
+
+### Vercel (Recommended)
+
+1. Push your code to GitHub
+2. Connect your repository to Vercel
+3. Deploy with one click
+
+### Other Platforms
+
+The app can be deployed on:
+- Netlify
+- Railway
+- Heroku
+- AWS
+- Any Node.js hosting platform
+
+## 🛠️ Development
+
+### Available Scripts
+
+\`\`\`bash
+# Development server
+npm run dev
+
+# Build for production
+npm run build
+
+# Start production server
+npm start
+
+# Run linting
+npm run lint
+
+# Type checking
+npm run type-check
+\`\`\`
+
+### Adding New Features
+
+1. **Components**: Add new components in `components/`
+2. **Pages**: Create new pages in `app/`
+3. **API**: Extend API functions in `lib/api.ts`
+4. **Styles**: Use Tailwind CSS classes
+5. **Types**: Add TypeScript types in respective files
+
+## 🎨 Customization
+
+### Themes
+- Built-in dark/light theme support
+- Customize colors in `app/globals.css`
+- Theme toggle in header
+
+### Styling
+- Uses Tailwind CSS for styling
+- shadcn/ui components for consistency
+- Responsive design principles
+
+### Data Sources
+- Mock data for development
+- Easy backend integration
+- Configurable API endpoints
+
+## 🔍 Troubleshooting
+
+### Common Issues
+
+1. **Port already in use**
+   \`\`\`bash
+   # Kill process on port 3000
+   npx kill-port 3000
+   \`\`\`
+
+2. **Dependencies not installing**
+   \`\`\`bash
+   # Clear npm cache
+   npm cache clean --force
+   rm -rf node_modules package-lock.json
+   npm install
+   \`\`\`
+
+3. **TypeScript errors**
+   \`\`\`bash
+   # Check types
+   npm run type-check
+   \`\`\`
+
+4. **Backend connection issues**
+   - Check if backend server is running on port 5000
+   - Verify API endpoints in `lib/api.ts`
+   - App will use mock data if backend unavailable
+
+## 📝 API Integration
+
+### Backend Endpoints Expected
+
+\`\`\`
+GET    /api/portfolio          # Get portfolio items
+POST   /api/portfolio/add      # Add portfolio item
+DELETE /api/portfolio/remove/:id # Remove portfolio item
+
+GET    /api/transactions       # Get transactions
+POST   /api/transactions/add   # Add transaction
+
+GET    /api/performance        # Get performance logs
+GET    /api/benchmark          # Get benchmark data
+GET    /api/benchmark/sensex   # Get SENSEX data
+GET    /api/benchmark/nifty    # Get NIFTY data
+
+GET    /api/tax                # Get tax records
+POST   /api/tax/add           # Add tax record
+\`\`\`
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+## 🆘 Support
+
+For support and questions:
+- Check the troubleshooting section
+- Review the code comments
+- Create an issue in the repository
+
+## 🔄 Updates
+
+### Version 2.0 Features
+- ✅ Indian stock market integration
+- ✅ INR currency support
+- ✅ Tax calculations per Indian laws
+- ✅ SENSEX/NIFTY benchmarking
+- ✅ Buy/sell transaction system
+- ✅ Responsive design
+- ✅ Dark/light theme
+- ✅ Performance analytics
+
+---
+
+**Happy Trading! 📈**
